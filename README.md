@@ -75,6 +75,28 @@ demo:
 ollama serve                       # in another terminal, if it is not running
 ollama pull hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF:latest
 ```
+## First run from GitHub
+
+This repository contains the source code. The catalog snapshot, prebuilt
+indexes, reviewed evaluation questions, and cached model responses from the
+course submission are not included.
+
+After installing the dependencies, run these commands from the repository root:
+
+```bash
+python masonrag.py crawl
+python masonrag.py prepare
+python masonrag.py build-indexes
+python masonrag.py status
+```
+
+Then follow the **Run** section below. The first run needs internet access to
+download the embedding model. Start Ollama and pull the model listed in
+**Setup** if you want to try questions that require generated answers.
+
+Rebuilding from the live catalog can produce different data and results. The
+reported scores use the original reviewed question set; `make-gold` creates
+a new draft, not a copy of that set.
 
 ## Run
 
